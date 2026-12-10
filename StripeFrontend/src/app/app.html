@@ -10,6 +10,11 @@
     {{ errorMessage }}
   </div>
 
+
+  <div *ngIf="paymentMessage" style="text-align: center;">
+    {{ paymentMessage }}
+  </div>
+
   <p *ngIf="products.length === 0 && !errorMessage"
      style="text-align: center;">
     Loading products...

@@ -9,6 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Column;
 
 @Data 
 @Entity
@@ -17,7 +19,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Payment {
 	
-	//generates unique id for each payment 
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id; 
@@ -27,9 +29,11 @@ public class Payment {
 	private String currency; 
 	private String status; 
 	
-	private String sessionId; 
+	@JsonIgnore
+	@Column(unique = true, nullable = false)
+	private String sessionId;
 	
-	// allows many payments to the same product (many to one) 
+
 	@ManyToOne 
 	private Product product; 
 	
